@@ -88,7 +88,7 @@ def exe_symbol(row):
 
 def propagate_execute(rows, targets):
     comments = defaultdict(set)
-    candidates = defaultdict(set)
+    candidates = defaultdict(list)
     execute_addresses = {ida_bytes.get_qword(int(row["Vtable"], 16)) for row in rows}
     for row in rows:
         if not row["Class"]:
@@ -97,18 +97,31 @@ def propagate_execute(rows, targets):
         target = execute_target(execute)
         if target is not None:
             if target not in execute_addresses:
-                candidates[target].add(exe_symbol(row))
+                host = row.get("HostClass") or row["Class"]
+                candidates[target].append((int(row["Address"], 16), host, exe_symbol(row)))
         else:
             host = row.get("HostClass") or row["Class"]
             qualifier = " (host class unknown)" if host == "HostType" else ""
             comments[execute].add(f"{host}::exe{row['NerveName']}() inlined into execute{qualifier}.")
-    ambiguous = 0
-    for address, names in candidates.items():
+    named = shared = ambiguous = 0
+    shared_targets = []
+    for address, entries in candidates.items():
+        names = {symbol for _, _, symbol in entries}
         if len(names) == 1:
             targets[address].update(names)
-        else:
+            named += 1
+            continue
+        hosts = {host for _, host, _ in entries}
+        if len(hosts) != 1 or "HostType" in hosts:
             ambiguous += 1
-    return comments, len(candidates) - ambiguous, ambiguous
+            continue
+
+        current = ida_name.get_name(address)
+        chosen = current if current in names else min(entries)[2]
+        targets[address].add(chosen)
+        shared += 1
+        shared_targets.append((address, chosen, sorted(names - {chosen})))
+    return comments, named + shared, shared, ambiguous, shared_targets
 
 
 def main():
@@ -145,7 +158,7 @@ def main():
         if len(owners) == 1 and owners[0]:
             targets[address].add(owners[0])
 
-    inline_comments, exe_targets, ambiguous_exe = propagate_execute(rows, targets)
+    inline_comments, exe_targets, shared_exe, ambiguous_exe, shared_targets = propagate_execute(rows, targets)
 
     plan = {}
     duplicates = defaultdict(list)
@@ -193,7 +206,6 @@ def main():
                 failed.append(f"{address:X}: inline comment")
     print(f"Nerves: {len(rows)} instances, {sum(bool(row['Class']) for row in rows)} named")
     print(f"Renamed {changed}; unchanged {unchanged}; preserved {preserved}; cleared {cleared}; failed {len(failed)}")
-    print(f"exe targets {exe_targets}; ambiguous targets skipped {ambiguous_exe}; inline comments added {commented}")
     if failed:
         raise RuntimeError("\n".join(failed))
 

@@ -36,6 +36,8 @@ python scripts/nerve_hash.py --brute 29D231D438558CAC --class Barrier --wordlist
 - `exe` functions try to be named when they exist
 - the class name is prepended to HostType nerves (maybe this is too messy)
 
+[ida/ida_export_functions.py](ida/ida_export_functions.py) exports a list of the game's functions in `.eh_frame` entry order. The good thing about `.eh_frame` is that is preserves function ordering before CSPGO reorders them.
+
 ## Reference
 
 [reference/nerve_names/](reference/nerve_names/): Nerve and action names from SMO and DKB for hash bruteforcing.

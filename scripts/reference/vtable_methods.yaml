@@ -1,5 +1,35 @@
-version: 2
 bases:
+  sead::Heap:
+    slot_count: 30
+    methods:
+      0: [D2, v, false]
+      1: [D0, v, false]
+      2: [checkDerivedRuntimeTypeInfo, PKN4sead15RuntimeTypeInfo9InterfaceE, true]
+      3: [getRuntimeTypeInfo, v, true]
+      4: [destroy, v, false]
+      5: [adjust, v, false]
+      6: [tryAlloc, mi, false]
+      7: [free, Pv, false]
+      8: [freeAndGetAllocatableSize, Pvi, false]
+      9: [resizeFront, Pvm, false]
+      10: [resizeBack, Pvm, false]
+      11: [tryRealloc, Pvmi, false]
+      12: [freeAll, v, false]
+      13: [getStartAddress, v, true]
+      14: [getEndAddress, v, true]
+      15: [getSize, v, true]
+      16: [getFreeSize, v, true]
+      18: [getMaxAllocatableSize, i, true]
+      20: [isInclude, PKv, true]
+      21: [isEmpty, v, true]
+      22: [isFreeable, v, true]
+      23: [isResizable, v, true]
+      24: [isAdjustable, v, true]
+      25: [dump, v, true]
+      26: [dumpYAML, RN4sead11WriteStreamEi, true]
+      27: [genInformation_, PN4sead6hostio7ContextE, false]
+      28: [makeMetaString_, PN4sead22BufferedSafeStringBaseIcEE, false]
+      29: [pushBackChild_, PN4sead4HeapE, false]
   al::GameFrameworkOunce:
     slot_count: 36
     methods:
@@ -349,3 +379,23 @@ bases:
       27: [requestTurnToDirection, PKN2al14CameraTurnInfoE, false]
       28: [D1, v, false]
       29: [D0, v, false]
+  al::PartsGraphics:
+    slot_count: 21
+    methods:
+      0:  [checkDerivedRuntimeTypeInfo,PKN4sead15RuntimeTypeInfo9InterfaceE, true]
+      1:  [getRuntimeTypeInfo, v, true]
+      2:  [D1, v, false]
+      3:  [D0, v, false]
+      4:  [getNerveKeeper, v, true]
+      6:  [getName, v, true]
+      9:  [finalize, v, false]
+      10: [endInit, v, false]
+      11: [doCommandBufferCopy, PKN2al16GraphicsCopyInfoE, true]
+      12: [doComputeShader, PKN2al19GraphicsComputeInfoE, true]
+      13: [drawSystem, PKN2al18GraphicsRenderInfoE, true]
+      14: [update, RKN2al18GraphicsUpdateInfoE, false]
+      15: [calcGpu, RKN2al19GraphicsCalcGpuInfoE, false]
+      16: [drawGBufferAfterSky, RKN2al18GraphicsRenderInfoE, true]
+      17: [drawForward, RKN2al18GraphicsRenderInfoERKN2al15RenderVariablesE, true]
+      18: [drawDeferred, RKN2al18GraphicsRenderInfoE, true]
+      19: [drawLdr, RKN2al18GraphicsRenderInfoE, true]

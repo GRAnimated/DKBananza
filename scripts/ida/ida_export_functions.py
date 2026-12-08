@@ -5,6 +5,8 @@ import ida_kernwin
 import ida_name
 import ida_segment
 
+IDA_NAMES = ['sub_', 'loc_', 'j_', 'nullsub_']
+
 def main():
     output = ida_kernwin.ask_file(True, '*.csv', 'Export entries')
 
@@ -26,8 +28,11 @@ def main():
         for fde in fdes:
             _, _, pc_delta, size = struct.unpack_from('<IIiI', data, fde - frame)
             pc = fde + 8 + pc_delta
+            name = ida_name.get_name(pc)
+            if name.startswith(tuple(IDA_NAMES)):
+                name = ""
             writer.writerow((f'{fde - image_base:08x}', f'{pc - image_base:08x}',
-                             f'{size:08x}', ida_name.get_name(pc)))
+                             f'{size:08x}', name))
     
     print(f'Exported {count} entries to {output}')
 

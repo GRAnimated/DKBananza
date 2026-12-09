@@ -5,7 +5,7 @@ import ida_kernwin
 import ida_name
 import ida_segment
 
-IDA_NAMES = ['sub_', 'loc_', 'j_', 'nullsub_']
+IDA_NAMES = ['sub_', 'loc_', 'locret_', 'j_', 'nullsub_']
 
 def main():
     output = ida_kernwin.ask_file(True, '*.csv', 'Export entries')

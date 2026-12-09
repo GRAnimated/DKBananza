@@ -38,6 +38,8 @@ python scripts/nerve_hash.py --brute 29D231D438558CAC --class Barrier --wordlist
 
 [ida/ida_export_functions.py](ida/ida_export_functions.py) exports a list of the game's functions in `.eh_frame` entry order. The good thing about `.eh_frame` is that is preserves function ordering before CSPGO reorders them.
 
+[ida/ida_import_functions.py](ida/ida_import_functions.py) imports names from a functions CSV.
+
 ## Reference
 
 [reference/nerve_names/](reference/nerve_names/): Nerve and action names from SMO and DKB for hash bruteforcing.
